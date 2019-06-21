@@ -24,8 +24,8 @@
     "deploy": "npm run css-build && npm run js-build",
     "js-build": "babel _javascript --out-dir lib",
     "js-watch": "npm run js-build -- --watch",
-    "start": "npm run css-watch | npm run js-watch",
-    "start-test": "npm run test-scss -- --watch",
+    "start": "node init && npm run css-watch | npm run js-watch",
+    "start-test": "node init && npm run test-scss -- --watch",
     "test-scss": "node-sass --output-style expanded bulma-test.scss css/bulma-test.css"
   }
 }

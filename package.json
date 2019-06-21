@@ -34,13 +34,13 @@
     "rimraf": "^2.6.3"
   },
   "scripts": {
-    "build": "npm run build-clean && npm run build-sass && npm run build-autoprefix && npm run build-cleancss",
-    "build-autoprefix": "postcss --use autoprefixer --map false --output css/bulma.css css/bulma.css",
-    "build-cleancss": "cleancss -o css/bulma.min.css css/bulma.css",
-    "build-clean": "rimraf css",
-    "build-sass": "node-sass --output-style expanded --source-map true bulma.sass css/bulma.css",
+    "build": "node init && npm run build-clean && npm run build-sass && npm run build-autoprefix && npm run build-cleancss",
+    "build-autoprefix": "node init && postcss --use autoprefixer --map false --output css/bulma.css css/bulma.css",
+    "build-cleancss": "node init && cleancss -o css/bulma.min.css css/bulma.css",
+    "build-clean": "node init && rimraf css",
+    "build-sass": "node init && node-sass --output-style expanded --source-map true bulma.sass css/bulma.css",
     "deploy": "npm run build",
-    "start": "npm run build-sass -- --watch"
+    "start": "node init && npm run build-sass -- --watch"
   },
   "files": [
     "css",
